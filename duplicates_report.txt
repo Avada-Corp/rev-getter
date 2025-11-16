@@ -1,0 +1,61 @@
+Проверка дубликатов bot_id в коллекции userinfos
+Всего найдено: 21 случаев дублирования
+
+Пользователь: 113925618@tg.login
+  1. BotID: can't find bot id in updateBotsByApiAsync, Количество: 3
+
+Пользователь: 130889741@tg.login
+  1. BotID: can't find bot id in updateBotsByApiAsync, Количество: 2
+
+Пользователь: 230890608@tg.login
+  1. BotID: 646d2dad3a628ea323c97612, Количество: 2
+
+Пользователь: 452429478@tg.login
+  1. BotID: 646d2dad3a628ea323c97612, Количество: 2
+
+Пользователь: 56244625@tg.login
+  1. BotID: 646d2dad3a628ea323c97612, Количество: 2
+  2. BotID: 646fa7b17e0dd519154cd274, Количество: 2
+  3. BotID: 646fa8077e0dd519154cd277, Количество: 2
+  4. BotID: 646fa85b7e0dd519154cd27a, Количество: 2
+  5. BotID: 646fa9507e0dd519154cd282, Количество: 2
+  6. BotID: 647a4c1696d8df64fbd07c2b, Количество: 2
+  7. BotID: 647a4c8096d8df64fbd07c3e, Количество: 2
+  8. BotID: 647a53d296d8df64fbd07d3b, Количество: 2
+  9. BotID: 6487d2d099af7452e047d620, Количество: 2
+  10. BotID: 6487d3f899af7452e047d65d, Количество: 2
+  11. BotID: 6487d54799af7452e047d67f, Количество: 2
+  12. BotID: 6487d6c699af7452e047d6be, Количество: 2
+  13. BotID: 6487d94399af7452e047d6e5, Количество: 2
+  14. BotID: 64bd32d2950617ec2dff448a, Количество: 2
+  15. BotID: 656233d246adeb15eea25e5e, Количество: 2
+
+Пользователь: 79862184@tg.login
+  1. BotID: can't find bot id in updateBotsByApiAsync, Количество: 4
+
+Пользователь: 93256462@tg.login
+  1. BotID: 646d2dad3a628ea323c97612, Количество: 2
+
+
+=== Детальный список всех дубликатов ===
+1. Email: 113925618@tg.login, BotID: can't find bot id in updateBotsByApiAsync, Количество: 3
+2. Email: 130889741@tg.login, BotID: can't find bot id in updateBotsByApiAsync, Количество: 2
+3. Email: 230890608@tg.login, BotID: 646d2dad3a628ea323c97612, Количество: 2
+4. Email: 452429478@tg.login, BotID: 646d2dad3a628ea323c97612, Количество: 2
+5. Email: 56244625@tg.login, BotID: 646d2dad3a628ea323c97612, Количество: 2
+6. Email: 56244625@tg.login, BotID: 646fa7b17e0dd519154cd274, Количество: 2
+7. Email: 56244625@tg.login, BotID: 646fa8077e0dd519154cd277, Количество: 2
+8. Email: 56244625@tg.login, BotID: 646fa85b7e0dd519154cd27a, Количество: 2
+9. Email: 56244625@tg.login, BotID: 646fa9507e0dd519154cd282, Количество: 2
+10. Email: 56244625@tg.login, BotID: 647a4c1696d8df64fbd07c2b, Количество: 2
+11. Email: 56244625@tg.login, BotID: 647a4c8096d8df64fbd07c3e, Количество: 2
+12. Email: 56244625@tg.login, BotID: 647a53d296d8df64fbd07d3b, Количество: 2
+13. Email: 56244625@tg.login, BotID: 6487d2d099af7452e047d620, Количество: 2
+14. Email: 56244625@tg.login, BotID: 6487d3f899af7452e047d65d, Количество: 2
+15. Email: 56244625@tg.login, BotID: 6487d54799af7452e047d67f, Количество: 2
+16. Email: 56244625@tg.login, BotID: 6487d6c699af7452e047d6be, Количество: 2
+17. Email: 56244625@tg.login, BotID: 6487d94399af7452e047d6e5, Количество: 2
+18. Email: 56244625@tg.login, BotID: 64bd32d2950617ec2dff448a, Количество: 2
+19. Email: 56244625@tg.login, BotID: 656233d246adeb15eea25e5e, Количество: 2
+20. Email: 79862184@tg.login, BotID: can't find bot id in updateBotsByApiAsync, Количество: 4
+21. Email: 93256462@tg.login, BotID: 646d2dad3a628ea323c97612, Количество: 2

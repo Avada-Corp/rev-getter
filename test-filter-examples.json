@@ -1,0 +1,264 @@
+{
+  "examples": {
+    "rsi_filter": {
+      "description": "RSI индикатор - значение 7 (операция <)",
+      "new_format": {
+        "type": "rsi",
+        "id": "rsi:rsi 6h-15m:value",
+        "value": "7",
+        "operation": "<",
+        "pair": "btc/usdt",
+        "data": "12"
+      },
+      "revenue_api_format": {
+        "id": "rsi:rsi 6h-15m:value",
+        "id_op": 0,
+        "value": 7,
+        "data": 12,
+        "pair": "btc/usdt",
+        "_formPath": "sf_0",
+        "hasFieldId": true
+      }
+    },
+    "bb_lower_filter": {
+      "description": "Bollinger Bands - цена под нижней линией (5m, length 20)",
+      "new_format": {
+        "type": "bb_l",
+        "id": "bb_l:bb-lb-5m:value",
+        "period": "5m",
+        "length": 20,
+        "pair": null
+      },
+      "revenue_api_format": {
+        "id": "bb_l:bb-lb-5m:value",
+        "id_op": -1,
+        "value": 1,
+        "data": 20,
+        "pair": null,
+        "_formPath": "sf_0",
+        "hasFieldId": true
+      }
+    },
+    "bb_upper_filter": {
+      "description": "Bollinger Bands - цена над верхней линией (1h, length 29)",
+      "new_format": {
+        "type": "bb_u",
+        "id": "bb_u:bb-ub-1h:value",
+        "period": "1h",
+        "length": 29,
+        "pair": "doge/usdt"
+      },
+      "revenue_api_format": {
+        "id": "bb_u:bb-ub-1h:value",
+        "id_op": -1,
+        "value": 1,
+        "data": 29,
+        "pair": "doge/usdt",
+        "_formPath": "sf_1",
+        "hasFieldId": true
+      }
+    },
+    "multiple_filters": {
+      "description": "Несколько фильтров одновременно",
+      "filters": [
+        {
+          "type": "rsi",
+          "id": "rsi:rsi 6h-15m:30",
+          "value": "30",
+          "operation": "<",
+          "pair": "btc/usdt"
+        },
+        {
+          "type": "bb_l",
+          "id": "bb_l:bb-lb-15m:20",
+          "period": "15m",
+          "length": 20,
+          "pair": "btc/usdt"
+        }
+      ]
+    }
+  },
+  "test_requests": {
+    "create_bot_with_rsi": {
+      "method": "PATCH",
+      "url": "/admin/bots/-1",
+      "body": {
+        "email": "test@example.com",
+        "botSettings": {
+          "name": "Test Bot RSI",
+          "pair": "btc/usdt",
+          "algo": "long",
+          "leverage": "10",
+          "profit": "1.5",
+          "rate_cover": "40",
+          "first_order_indent": "0.2",
+          "rate_mode": "sell",
+          "order_matrix": 5,
+          "sleep_before_cancel": "0.5",
+          "sleep_before_up": "0.5",
+          "sleep_after_done": "0",
+          "positionmode": "2",
+          "part_orders_enabled": true,
+          "part_orders_value": "5",
+          "logarithmic_scale_for_orders": false,
+          "logarithmic_factor": "1",
+          "autorestart": "global",
+          "start_filters_enabled": true,
+          "filters": [
+            {
+              "type": "rsi",
+              "id": "rsi:rsi 6h-15m:30",
+              "value": "30",
+              "operation": "<",
+              "pair": "btc/usdt"
+            }
+          ]
+        }
+      }
+    },
+    "update_bot_with_bb": {
+      "method": "PATCH",
+      "url": "/admin/bots/{botId}",
+      "body": {
+        "email": "test@example.com",
+        "botSettings": {
+          "start_filters_enabled": true,
+          "filters": [
+            {
+              "type": "bb_l",
+              "id": "bb_l:bb-lb-15m:20",
+              "period": "15m",
+              "length": 20,
+              "pair": "eth/usdt"
+            },
+            {
+              "type": "bb_u",
+              "id": "bb_u:bb-ub-1h:50",
+              "period": "1h",
+              "length": 50,
+              "pair": "eth/usdt"
+            }
+          ]
+        }
+      }
+    },
+    "update_bot_with_multiple_filters": {
+      "method": "PATCH",
+      "url": "/admin/bots/{botId}",
+      "body": {
+        "email": "test@example.com",
+        "botSettings": {
+          "start_filters_enabled": true,
+          "filters": [
+            {
+              "type": "rsi",
+              "id": "rsi:rsi 6h-15m:30",
+              "value": "30",
+              "operation": "<",
+              "pair": "btc/usdt"
+            },
+            {
+              "type": "bb_l",
+              "id": "bb_l:bb-lb-15m:20",
+              "period": "15m",
+              "length": 20,
+              "pair": "btc/usdt"
+            },
+            {
+              "type": "bb_u",
+              "id": "bb_u:bb-ub-4h:30",
+              "period": "4h",
+              "length": 30,
+              "pair": "btc/usdt"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "validation_errors": {
+    "missing_required_field": {
+      "description": "Отсутствует обязательное поле operation",
+      "filter": {
+        "type": "rsi",
+        "id": "rsi:rsi 6h-15m:30",
+        "value": "30",
+        "pair": "btc/usdt"
+      },
+      "expected_error": "Поле operation обязательно и должно быть '<', '==' или '>'"
+    },
+    "invalid_period": {
+      "description": "Неверное значение period",
+      "filter": {
+        "type": "bb_l",
+        "id": "bb_l:bb-lb-10m:20",
+        "period": "10m",
+        "length": 20,
+        "pair": "eth/usdt"
+      },
+      "expected_error": "Поле period обязательно и должно быть одним из: 1d, 4h, 2h, 1h, 30m, 15m, 5m, 1m"
+    },
+    "invalid_length": {
+      "description": "Неверное значение length (вне диапазона 1-144)",
+      "filter": {
+        "type": "bb_u",
+        "id": "bb_u:bb-ub-1h:200",
+        "period": "1h",
+        "length": 200,
+        "pair": "bnb/usdt"
+      },
+      "expected_error": "Поле length обязательно и должно быть числом от 1 до 144"
+    },
+    "unknown_filter_type": {
+      "description": "Неизвестный тип фильтра",
+      "filter": {
+        "type": "unknown",
+        "id": "unknown:test",
+        "pair": "btc/usdt"
+      },
+      "expected_error": "Неизвестный тип фильтра: unknown"
+    }
+  },
+  "old_format_examples": {
+    "rsi_old_format": {
+      "description": "Старый формат RSI фильтра",
+      "old": {
+        "sf__id_op": "rsi:rsi 6h-15m:<",
+        "sf__value": "30",
+        "sf__data": "",
+        "sf__pair": "btc/usdt"
+      },
+      "new": {
+        "filters": [
+          {
+            "type": "rsi",
+            "id": "rsi:rsi 6h-15m:30",
+            "value": "30",
+            "operation": "<",
+            "pair": "btc/usdt"
+          }
+        ]
+      }
+    },
+    "bb_lower_old_format": {
+      "description": "Старый формат BB Lower фильтра",
+      "old": {
+        "sf__id_op": "bb_l:bb-lb-15m:20",
+        "sf__value": "20",
+        "sf__data": "",
+        "sf__pair": "eth/usdt"
+      },
+      "new": {
+        "filters": [
+          {
+            "type": "bb_l",
+            "id": "bb_l:bb-lb-15m:20",
+            "period": "15m",
+            "length": 20,
+            "pair": "eth/usdt"
+          }
+        ]
+      }
+    }
+  }
+}
